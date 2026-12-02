@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cadastro · Sistema Ijuí</title>
+<style>
+  :root{--real:#1440A8;--real2:#2A5BD6;--noite:#081C52;--tinta:#1B2A4A;--linha:#D9E1F2;--ok:#1E7A34;--erro:#B3261E}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tinta);
+    background:linear-gradient(160deg,#081C52 0%,#0F3290 55%,#1D55D1 100%);display:flex;justify-content:center;padding:28px 16px 48px}
+  .cartao{width:100%;max-width:520px;background:#fff;border-radius:20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);overflow:hidden;align-self:flex-start}
+  .topo{padding:26px 28px 18px;text-align:center;border-bottom:1px solid var(--linha);background:#F7F9FD}
+  .topo img{height:54px;width:auto;border-radius:8px}
+  .topo h1{font-size:22px;margin:12px 0 4px;color:var(--noite)}
+  .topo p{margin:0;font-size:14px;color:#52607F}
+  form{padding:22px 28px 28px;display:grid;gap:14px}
+  label{display:grid;gap:5px;font-size:13px;font-weight:700;color:var(--noite)}
+  label small{font-weight:500;color:#6A7898;font-size:12px}
+  input,select{width:100%;height:46px;border:1.5px solid var(--linha);border-radius:12px;padding:0 14px;font:inherit;font-weight:500;color:var(--tinta);background:#fff;outline:none}
+  input:focus,select:focus{border-color:var(--real2);box-shadow:0 0 0 3px rgba(42,91,214,.18)}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+  input::placeholder{color:#9AA6C2;font-weight:400}
+  @media(max-width:480px){.duas{grid-template-columns:1fr}}
+  .senha{position:relative}
+  .senha button{position:absolute;right:6px;top:6px;height:34px;border:0;background:none;color:var(--real);font-weight:700;cursor:pointer;border-radius:8px;padding:0 10px}
+  .senha input{padding-right:78px}
+  .botao{height:50px;border:0;border-radius:12px;color:#fff;font-weight:800;font-size:16px;cursor:pointer;background:linear-gradient(135deg,var(--real),var(--real2));box-shadow:0 8px 20px -8px rgba(20,64,168,.7)}
+  .botao:disabled{opacity:.6;cursor:progress}
+  .erro{display:none;background:#FDECEA;color:var(--erro);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;white-space:pre-line}
+  .erro.on{display:block}
+  .nota{font-size:12.5px;color:#6A7898;text-align:center;margin:0}
+  .pronto{display:none;padding:34px 28px 38px;text-align:center}
+  .pronto.on{display:block}
+  .pronto .ic{font-size:46px}
+  .pronto h2{margin:8px 0 6px;color:var(--ok);font-size:21px}
+  .pronto p{margin:6px 0;font-size:15px}
+  .pronto code{background:#EEF2FB;border-radius:6px;padding:1px 7px;font-weight:700}
+  .isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<main class="cartao">
+  <div class="topo">
+    <img src="data:image/jpeg;base64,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" alt="Prefeitura de Ijuí">
+    <h1>Cadastro no Sistema Ijuí</h1>
+    <p>Preencha os dados. O administrador confere e libera o seu acesso.</p>
+  </div>
+
+  <form id="form" novalidate autocomplete="on">
+    <div class="erro" id="erro" role="alert"></div>
+
+    <label>Nome completo
+      <input id="nome" type="text" autocomplete="name" maxlength="120" placeholder="Maria da Silva Souza" required>
+    </label>
+
+    <div class="duas">
+      <label>Data de nascimento <small>(para o aviso de aniversário)</small>
+        <input id="nasc" type="date" autocomplete="bday" required>
+      </label>
+      <label>Secretaria
+        <select id="sec" required><option value="">Carregando…</option></select>
+        <input id="secTexto" type="text" maxlength="80" placeholder="Digite a sua secretaria" hidden>
+      </label>
+    </div>
+
+    <label>Nome de usuário <small>(é o que você digita para entrar no aplicativo; letras, números e ponto — ex.: maria.silva)</small>
+      <input id="usuario" type="text" autocomplete="username" maxlength="40" autocapitalize="none" spellcheck="false" placeholder="maria.silva" required>
+    </label>
+
+    <label>E-mail
+      <input id="email" type="email" autocomplete="email" maxlength="120" placeholder="maria@ijui.rs.gov.br" required>
+    </label>
+
+    <div class="duas">
+      <label>Escolha uma senha <small>(mínimo 6 caracteres)</small>
+        <span class="senha"><input id="senha" type="password" autocomplete="new-password" maxlength="64" required><button type="button" id="ver">mostrar</button></span>
+      </label>
+      <label>Repita a senha
+        <input id="senha2" type="password" autocomplete="new-password" maxlength="64" required>
+      </label>
+    </div>
+
+    <div class="isca" aria-hidden="true"><label>Não preencha <input id="site" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+    <button class="botao" id="enviar" type="submit">Pedir cadastro</button>
+    <p class="nota">Depois que o administrador aprovar, é só abrir o Sistema Ijuí e entrar com o seu usuário e a senha escolhida aqui.</p>
+  </form>
+
+  <section class="pronto" id="pronto">
+    <div class="ic">✅</div>
+    <h2>Pedido enviado!</h2>
+    <p>Agora é só aguardar o administrador liberar o seu acesso.</p>
+    <p>Quando liberar, abra o <b>Sistema Ijuí</b> e entre com o usuário <code id="proUsuario"></code> e a senha que você escolheu.</p>
+  </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  "use strict";
+  var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyCH8DKzE8oPaQ3HpAex-3iqEaReKon05lM",
+    authDomain: "processos-ijui.firebaseapp.com",
+    projectId: "processos-ijui",
+    storageBucket: "processos-ijui.firebasestorage.app",
+    messagingSenderId: "385308750932",
+    appId: "1:385308750932:web:65e94a26e71451995fe9c1"
+  };
+  var DOMINIO_LOGIN = "usuario.ijui.net";   /* o mesmo do aplicativo e do Administrador */
+  firebase.initializeApp(FIREBASE_CONFIG);
+  var db = firebase.firestore(), auth = firebase.auth();
+  try { auth.setPersistence(firebase.auth.Auth.Persistence.NONE); } catch (e) {}   /* este navegador não fica "logado" com a conta nova */
+
+  function $(id){ return document.getElementById(id); }
+  var abriuEm = Date.now();
+  var SECS = [], semLista = false;
+
+  /* a lista de secretarias (cópia pública: só sigla e nome — o Administrador a mantém) */
+  function carregarSecretarias(){
+    var sel = $("sec");
+    db.collection("secretarias_publicas").get().then(function(s){
+      var l = [];
+      s.forEach(function(d){ var x = d.data() || {}; if (x.sigla && x.ativa !== false) l.push({ id: d.id, sigla: x.sigla, nome: x.nome || "", pai: x.paiSigla || "" }); });
+      /* cada secretaria seguida das coordenadorias dela */
+      l.sort(function(a, b){ return (a.pai || a.sigla).localeCompare(b.pai || b.sigla, "pt-BR") || (a.pai ? 1 : 0) - (b.pai ? 1 : 0) || a.sigla.localeCompare(b.sigla, "pt-BR"); });
+      if (!l.length) throw new Error("vazia");
+      SECS = l;
+      sel.innerHTML = '<option value="">Escolha a sua secretaria</option>' + l.map(function(x){
+        return '<option value="' + x.id.replace(/"/g, "") + '">' + esc((x.pai ? x.pai + " › " : "") + x.sigla + (x.nome ? " — " + x.nome : "")) + '</option>'; }).join("");
+    }).catch(function(){
+      /* sem a lista (ainda não publicada, sem internet…): o cadastro não trava — digita */
+      semLista = true; sel.hidden = true; sel.required = false; $("secTexto").hidden = false;
+    });
+  }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function erro(msg){ var e = $("erro"); e.textContent = msg || ""; e.classList.toggle("on", !!msg); if (msg) e.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  function semAcento(t){ return String(t).normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function normalizarUsuario(t){ return semAcento(t).trim().toLowerCase().replace(/\s+/g, "."); }
+  function emailValido(t){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t); }
+  function dataValida(v){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); if (!m) return false;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return false;
+    var hoje = new Date(), minimo = new Date(hoje.getFullYear() - 14, hoje.getMonth(), hoje.getDate());
+    return d >= new Date(1920, 0, 1) && d <= minimo;
+  }
+  function mensagemDeErro(e){
+    var c = e && e.code;
+    if (c === "auth/email-already-in-use") return "Esse nome de usuário já está em uso. Escolha outro (ex.: maria.silva2).";
+    if (c === "auth/weak-password") return "A senha precisa ter ao menos 6 caracteres.";
+    if (c === "auth/network-request-failed") return "Sem conexão com a internet. Tente de novo.";
+    if (c === "auth/too-many-requests") return "Muitas tentativas. Espere alguns minutos e tente de novo.";
+    if (c === "auth/operation-not-allowed") return "O cadastro está desligado no momento. Fale com o administrador.";
+    if (/permission/i.test((e && e.message) || "")) return "Não foi possível registrar o pedido (permissão). Avise o administrador.";
+    return "Não foi possível enviar o pedido: " + ((e && e.message) || e);
+  }
+
+  function perfil(dados, user){
+    var o = {
+      email: (user.email || "").toLowerCase(), nome: dados.nome, foto: "", provedor: "password", login: dados.usuario,
+      emailContato: dados.email, nascimento: dados.nasc,
+      status: "pendente", isAdmin: false, origem: "cadastro",
+      acessos: { agenda: "nenhum", pregoeiro: "nenhum", contratos: "nenhum", requisicao: "nenhum", arquivo: "nenhum" },
+      criadoEm: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    if (dados.sec) o.secretariaPedida = { id: dados.sec.id, sigla: dados.sec.sigla, nome: dados.sec.nome };
+    else if (dados.secTexto) o.secretariaPedida = { texto: dados.secTexto };
+    return o;
+  }
+  /* o perfil "pendente" é o único que as regras deixam nascer — o acesso só o administrador dá */
+  function gravarPerfil(dados, user){
+    var ref = db.collection("usuarios_v2").doc(user.uid);
+    return ref.get().then(function(d){ if (d && d.exists) return "ja-existia"; return ref.set(perfil(dados, user)).then(function(){ return "criado"; }); });
+  }
+
+  function enviar(ev){
+    ev.preventDefault(); erro("");
+    var dados = {
+      nome: $("nome").value.replace(/\s+/g, " ").trim(), nasc: $("nasc").value, usuario: normalizarUsuario($("usuario").value),
+      email: $("email").value.trim().toLowerCase(), senha: $("senha").value, senha2: $("senha2").value,
+      secTexto: $("secTexto").value.replace(/\s+/g, " ").trim(), sec: null
+    };
+    if ($("site").value) return;                       /* a isca: só robô preenche */
+    if (Date.now() - abriuEm < 2500) { erro("Confira os dados e envie de novo."); return; }
+    if (dados.nome.split(" ").filter(function(p){ return p.length > 1; }).length < 2) { erro("Escreva o nome completo (nome e sobrenome)."); return; }
+    if (!dataValida(dados.nasc)) { erro("Informe a data de nascimento (dia, mês e ano)."); return; }
+    if (!semLista) { dados.sec = SECS.find(function(x){ return x.id === $("sec").value; }) || null; if (!dados.sec) { erro("Escolha a sua secretaria."); return; } }
+    else if (dados.secTexto.length < 2) { erro("Informe a sua secretaria."); return; }
+    if (!/^[a-z0-9][a-z0-9._-]{2,39}$/.test(dados.usuario)) { erro("Nome de usuário inválido. Use de 3 a 40 letras, números, ponto, hífen ou sublinhado (ex.: maria.silva)."); return; }
+    if (!emailValido(dados.email) || /@usuario\.ijui\.net$/.test(dados.email)) { erro("Informe o seu e-mail (ex.: maria@ijui.rs.gov.br)."); return; }
+    if (dados.senha.length < 6) { erro("A senha precisa ter ao menos 6 caracteres."); return; }
+    if (dados.senha !== dados.senha2) { erro("As duas senhas não são iguais."); return; }
+
+    var botao = $("enviar"); botao.disabled = true; botao.textContent = "Enviando…";
+    var contaEmail = dados.usuario + "@" + DOMINIO_LOGIN, etapa = "conta";
+    auth.createUserWithEmailAndPassword(contaEmail, dados.senha)
+      .then(function(c){ etapa = "perfil"; return c.user.updateProfile({ displayName: dados.nome }).catch(function(){}).then(function(){ return gravarPerfil(dados, c.user); }); })
+      .catch(function(e){
+        /* a conta já existe: se é a do próprio pedido anterior (mesma senha) que ficou sem perfil, termina o pedido */
+        if (etapa === "conta" && e && e.code === "auth/email-already-in-use")
+          return auth.signInWithEmailAndPassword(contaEmail, dados.senha).then(function(c){
+            return db.collection("usuarios_v2").doc(c.user.uid).get().then(function(d){
+              if (d && d.exists) throw e;                 /* o perfil existe: é outra pessoa/outro pedido */
+              etapa = "perfil"; return gravarPerfil(dados, c.user);
+            });
+          }, function(){ throw e; });
+        throw e;
+      })
+      .then(function(){
+        $("proUsuario").textContent = dados.usuario;
+        $("form").style.display = "none"; $("pronto").classList.add("on"); window.scrollTo(0, 0);
+      })
+      .catch(function(e){ erro(mensagemDeErro(e)); botao.disabled = false; botao.textContent = "Pedir cadastro"; })
+      .then(function(){ try { return auth.signOut(); } catch (e) {} });
+  }
+
+  $("form").addEventListener("submit", enviar);
+  $("usuario").addEventListener("blur", function(){ this.value = normalizarUsuario(this.value); });
+  $("ver").addEventListener("click", function(){
+    var m = $("senha").type === "password"; $("senha").type = m ? "text" : "password"; $("senha2").type = m ? "text" : "password"; this.textContent = m ? "ocultar" : "mostrar";
+  });
+  carregarSecretarias();
+})();
+</script>
+</body>
+</html>
